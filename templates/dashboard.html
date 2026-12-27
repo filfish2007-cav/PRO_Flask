@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Кабінет{% endblock %}
+
+{% block content %}
+    <h2>Вітаємо, {{ current_user.username }} </h2>
+    <p>Це ваш особистий кабінет.</p>
+    <h3>Ваши пости</h3>
+    {% for post in posts %}
+        <div class="post">
+            <h4>{{ post.title }}</h4>
+            <p><small>{{ post.date_posted.strftime('%d.%m.%Y %H:%M') }}</small></p>
+            <p>{{ post.content[:100] }}...</p>
+        </div>
+    {% else %}
+        <p>У вас ще не має постів.</p>
+    {% endfor %}
+{% endblock %}

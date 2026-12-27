@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Головна{% endblock %}
+
+{% block content %}
+    <h1>Ласкаво просимо на наш ресурс</h1>
+    <h2>Останні пости</h2>
+    {% for post in posts %}
+        <div class="post">
+            <h3>{{ post.title }}</h3>
+            <p><small>Автор: {{ post.author.username }}</small></p>
+            <p><small>Опубліковано: {{ post.date_posted }}</small></p>
+            <p>{{ post.content[:200] }}{% if post.content|length > 200 %}...{% endif %}</p>
+        </div>
+    {% else %}
+        <p>Немає постів для відображення.</p>
+    {% endfor %}
+{% endblock %}
